@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ blog_name }}</title>
+    <meta name="description" content="{{ site_description | e }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+</head>
+<body>
+    <div class="wrap">
+        <nav class="nav">
+            <a href="{{ url_for('index') }}">首页</a>
+        </nav>
+        <h1 class="page-title">我的博客</h1>
+        {% if posts %}
+        <ul class="post-list">
+            {% for post in posts %}
+            <li class="post-item">
+                <a href="{{ url_for('post_detail', slug=post.slug) }}">{{ post.title }}</a>
+                <p class="date">发布日期：{{ post.created_at.strftime('%Y-%m-%d') }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-hint">暂无已发布的文章。</p>
+        {% endif %}
+    </div>
+</body>
+</html>

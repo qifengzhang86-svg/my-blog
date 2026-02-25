@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ post.title }} | {{ blog_name }}</title>
+    {% if meta_description %}<meta name="description" content="{{ meta_description | e }}">{% endif %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+</head>
+<body>
+    <div class="wrap">
+        <nav class="nav">
+            <a href="{{ url_for('index') }}">← 返回首页</a>
+        </nav>
+        <article>
+            <h1 class="article-title">{{ post.title }}</h1>
+            <p class="article-date">发布日期：{{ post.created_at.strftime('%Y-%m-%d') }}</p>
+            <div class="content">{{ post.content | safe }}</div>
+        </article>
+    </div>
+</body>
+</html>

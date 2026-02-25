@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台</title>
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+        h1 { font-size: 1.25rem; }
+        .toolbar { margin: 1rem 0; }
+        .toolbar a, .btn { margin-right: 0.5rem; text-decoration: none; color: #333; font-size: 0.9rem; padding: 0.25rem 0.5rem; border: 1px solid #ccc; border-radius: 3px; background: #f5f5f5; }
+        .toolbar a:hover, .btn:hover { background: #eee; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #eee; }
+        th { color: #555; font-weight: 500; }
+        .actions a, .actions form { display: inline-block; margin-right: 0.5rem; }
+        .actions button { cursor: pointer; border: 1px solid #ccc; background: #f5f5f5; padding: 0.2rem 0.5rem; font-size: 0.85rem; border-radius: 3px; color: #c00; }
+        .actions button:hover { background: #fee; }
+        .logout { margin-top: 1.5rem; }
+        .logout a { color: #666; text-decoration: none; font-size: 0.9rem; }
+        .logout a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>后台首页</h1>
+    <p class="toolbar">
+        <a href="{{ url_for('admin_post_new') }}">新建文章</a>
+        <a href="{{ url_for('admin_logout') }}" class="logout">退出登录</a>
+    </p>
+    <h2>文章列表</h2>
+    {% if posts %}
+    <table>
+        <thead>
+            <tr>
+                <th>标题</th>
+                <th>发布日期</th>
+                <th>是否发布</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for post in posts %}
+            <tr>
+                <td>{{ post.title }}</td>
+                <td>{{ post.created_at.strftime('%Y-%m-%d') }}</td>
+                <td>{{ '是' if post.is_published else '否' }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('admin_post_edit', post_id=post.id) }}">编辑</a>
+                    <form method="post" action="{{ url_for('admin_post_delete', post_id=post.id) }}" style="display:inline;" onsubmit="return confirm('确定删除这篇文章？');">
+                        <button type="submit">删除</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>暂无文章。<a href="{{ url_for('admin_post_new') }}">新建文章</a></p>
+    {% endif %}
+    <p class="logout"><a href="{{ url_for('admin_logout') }}">退出登录</a></p>
+</body>
+</html>

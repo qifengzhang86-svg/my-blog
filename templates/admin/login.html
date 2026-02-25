@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台登录</title>
+    <style>
+        body { font-family: sans-serif; max-width: 360px; margin: 4rem auto; padding: 0 1rem; }
+        h1 { font-size: 1.25rem; margin-bottom: 1.5rem; }
+        label { display: block; margin-bottom: 0.5rem; color: #555; }
+        input[type="password"] { width: 100%; padding: 0.5rem; box-sizing: border-box; margin-bottom: 1rem; }
+        button { padding: 0.5rem 1rem; cursor: pointer; }
+        .error { color: #c00; font-size: 0.9rem; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <h1>后台登录</h1>
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+    <form method="post" action="{{ url_for('admin_login') }}">
+        <label for="password">密码</label>
+        <input type="password" id="password" name="password" required autofocus>
+        <button type="submit">登录</button>
+    </form>
+</body>
+</html>
